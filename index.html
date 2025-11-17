@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docuverse Discovery Phase | Juan Petter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a6fd8;
+            --secondary: #764ba2;
+            --accent: #ff6b6b;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+        
+        .shape-1 {
+            width: 150px;
+            height: 150px;
+            background: var(--accent);
+            top: -50px;
+            right: -50px;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .shape-2 {
+            width: 100px;
+            height: 100px;
+            background: var(--primary);
+            bottom: 100px;
+            left: -30px;
+            animation: float 12s infinite ease-in-out reverse;
+        }
+        
+        .shape-3 {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary);
+            top: 40%;
+            right: 10%;
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .header {
+            background: var(--dark);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            animation: slideInFromTop 0.8s ease-out;
+        }
+        
+        @keyframes slideInFromTop {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: slideInFromTop 0.8s ease-out 0.2s both;
+        }
+        
+        .investment-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(255,107,107,0.4);
+            animation: pulse 2s infinite;
+            transition: transform 0.3s ease;
+        }
+        
+        .investment-badge:hover {
+            transform: scale(1.05);
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 8px 20px rgba(255,107,107,0.4); }
+            50% { box-shadow: 0 8px 30px rgba(255,107,107,0.7); }
+            100% { box-shadow: 0 8px 20px rgba(255,107,107,0.4); }
+        }
+        
+        .content {
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .section:nth-child(1) { animation-delay: 0.3s; }
+        .section:nth-child(2) { animation-delay: 0.5s; }
+        .section:nth-child(3) { animation-delay: 0.7s; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+        
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .deliverable-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 5px solid var(--primary);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .deliverable-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .deliverable-card:hover::before {
+            left: 100%;
+        }
+        
+        .deliverable-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .deliverable-card h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .deliverable-card h3 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .deliverable-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary);
+            z-index: 1;
+            border-radius: 2px;
+        }
+        
+        .timeline-phase {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .timeline-phase:nth-child(1) { animation-delay: 0.9s; }
+        .timeline-phase:nth-child(2) { animation-delay: 1.1s; }
+        
+        .timeline-phase:not(:last-child) {
+            margin-right: 10px;
+        }
+        
+        .phase-badge {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .phase-badge:hover {
+            transform: scale(1.1) rotate(10deg);
+            background: var(--primary-dark);
+        }
+        
+        .phase-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+        
+        .phase-desc {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .value-props {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6eeff 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+            border-left: 5px solid var(--accent);
+            animation: fadeIn 1s ease-out 1.3s both;
+        }
+        
+        .value-props h3 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .value-props h3 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .value-list {
+            list-style-type: none;
+        }
+        
+        .value-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #d1dcff;
+            display: flex;
+            align-items: flex-start;
+            transition: transform 0.3s ease;
+        }
+        
+        .value-list li:hover {
+            transform: translateX(10px);
+        }
+        
+        .value-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .value-list li:before {
+            content: '✓';
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            background: var(--primary);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+        
+        .contact-btn:hover::before {
+            left: 100%;
+        }
+        
+        .contact-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(102, 126, 234, 0.5);
+        }
+        
+        .contact-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .signature {
+            margin-top: 25px;
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 25px;
+            }
+            
+            .deliverables-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline {
+                flex-direction: column;
+            }
+            
+            .timeline:before {
+                display: none;
+            }
+            
+            .timeline-phase {
+                margin-bottom: 30px;
+                text-align: left;
+                display: flex;
+                align-items: flex-start;
+            }
+            
+            .phase-badge {
+                margin: 0 15px 0 0;
+                flex-shrink: 0;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        
+        <div class="header">
+            <h1>Docuverse Discovery Phase</h1>
+            <p>2-Week Technical Blueprint & AI Validation</p>
+            <div class="investment-badge">$6,500 Investment</div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-project-diagram"></i>Project Overview</h2>
+                <p>This 2-week discovery phase is designed to de-risk your full project investment by delivering a validated technical blueprint and functional AI demonstration. Led by Juan Petter with full-stack development support to ensure production-ready architecture.</p>
+                
+                <div class="timeline">
+                    <div class="timeline-phase">
+                        <div class="phase-badge">1</div>
+                        <div>
+                            <div class="phase-title">Week 1: System Definition</div>
+                            <div class="phase-desc">Technical architecture, AI strategy, and feature prioritization to establish a solid foundation.</div>
+                        </div>
+                    </div>
+                    <div class="timeline-phase">
+                        <div class="phase-badge">2</div>
+                        <div>
+                            <div class="phase-title">Week 2: Concept Validation</div>
+                            <div class="phase-desc">Functional prototype demonstration and detailed development plan for the full build phase.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-tasks"></i>Key Deliverables</h2>
+                <div class="deliverables-grid">
+                    <div class="deliverable-card">
+                        <h3><i class="fas fa-code-branch"></i>Technical Architecture & AI Strategy</h3>
+                        <p>Complete system blueprint covering data flows, model selection, integration points, and the workflow logic behind the proposal engine.</p>
+                    </div>
+                    
+                    <div class="deliverable-card">
+                        <h3><i class="fas fa-road"></i>Prioritized Feature Roadmap</h3>
+                        <p>Alignment around the 3-4 core features that drive the highest operational impact, ensuring development focuses where it matters most.</p>
+                    </div>
+                    
+                    <div class="deliverable-card">
+                        <h3><i class="fas fa-robot"></i>AI Concept Demonstration</h3>
+                        <p>A functional AI workflow demo showing how the core proposal-generation logic operates. Intentionally lean to validate direction without building production code.</p>
+                    </div>
+                    
+                    <div class="deliverable-card">
+                        <h3><i class="fas fa-file-contract"></i>Fixed-Price Build Proposal</h3>
+                        <p>Structured scope, timeline, and cost for the 8-10 week development phase, based on validated assumptions rather than guesswork.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="value-props">
+                <h3><i class="fas fa-star"></i>Why This Approach Works</h3>
+                <ul class="value-list">
+                    <li>Get an early look at core AI logic before making a larger commitment</li>
+                    <li>Align on a vetted architecture, de-risking the full project budget</li>
+                    <li>Receive a clear, fixed-price proposal based on a working prototype</li>
+                    <li>Establish foundation for a scalable system that captures your unique value</li>
+                    <li>Ensure the full build starts from a solid, aligned foundation</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Ready to move forward? Let's schedule a brief alignment call.</p>
+            <a href="https://calendly.com/petter2025us/30min" class="contact-btn" target="_blank">
+                <i class="fas fa-calendar-alt"></i>Schedule Discovery Call
+            </a>
+            <p class="signature">Juan Petter | AI Engineer & Technical Lead</p>
+        </div>
+    </div>
+
+    <script>
+        // Add scroll-triggered animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all sections for animation
+            document.querySelectorAll('.section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
